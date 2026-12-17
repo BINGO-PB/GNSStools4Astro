@@ -561,7 +561,8 @@ class RinexSatelliteManager:
                 try:
                     # ``propagator`` com um único datetime já retorna a
                     # posição ECEF (3,); NÃO indexar [0] (pegaria só a componente x).
-                    pos = lambda tt, _eph=eph: propagator(_eph, tt)
+                    def pos(tt, _eph=eph):
+                        return propagator(_eph, tt)
                     sp = sky.ecef_to_sky(pos, t)
                 except Exception:  # noqa: BLE001, S112 - propaga NaN p/ SV problemático
                     continue
