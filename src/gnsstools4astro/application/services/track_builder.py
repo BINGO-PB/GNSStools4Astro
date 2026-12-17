@@ -121,7 +121,8 @@ class TrackBuilder:
         records: list[tuple[datetime, str, float, float, float, float, float]] = []
         for eph in ephemerides:
             sv = eph.sv
-            ecef_fn = lambda t, e=eph: propagate(e, t)
+            def ecef_fn(t, e=eph):
+                return propagate(e, t)
             for t in grid:
                 try:
                     sp = sky.ecef_to_sky(ecef_fn, t)
